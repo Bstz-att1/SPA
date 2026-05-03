@@ -10,6 +10,11 @@ export const usersControlador = () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    if (!nameInput.value.trim() || !emailInput.value.trim()) {
+      alert('Por favor, complete el nombre y el correo electrónico.');
+      return;
+    }
+
     const newUser = {
       nombre: nameInput.value,
       email: emailInput.value

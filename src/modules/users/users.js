@@ -7,8 +7,9 @@ export const users = () => {
       <div id="container-formulario">
         ${formulario("")} 
       </div>
-      <br>
-      <button onclick="window.location.hash = '#listUser'">Ver Lista de Usuarios</button>
+      <div class="module-actions">
+        <button onclick="window.location.hash = '#listUser'">Ver Lista de Usuarios</button>
+      </div>
     </div>
   `;
 };
