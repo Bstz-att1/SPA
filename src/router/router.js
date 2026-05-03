@@ -1,4 +1,4 @@
-import { routes } from "./routes";
+import { routes } from "./routes.js";
 
 const currentRoute = (path) => {
   path = path.slice(1);
@@ -11,13 +11,19 @@ const currentRoute = (path) => {
   return match;
 }
 
-const render = () => {
+const render = async () => {
   const path = window.location.hash || "/#";
-  let ruta = currentRoute(path)
+  let ruta = currentRoute(path);
   const container = document.querySelector('#app');
-  let html = ruta.view();
-  ruta.init()
+  let html = await ruta.view();
+  
+  // 1. PRIMERO inyecta el HTML en la pantalla
   container.innerHTML = html;
+  
+  // 2. LUEGO ejecuta el controlador para que ya pueda encontrar el formulario
+  if (ruta) {
+    ruta.init();
+  }
 }
 
 export const initRouter = () => {

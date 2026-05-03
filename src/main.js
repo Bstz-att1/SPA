@@ -1,5 +1,6 @@
 // Importaciones
-import { initRouter } from './router/router'
+import './style.css'
+import { initRouter } from './router/router.js'
 
 window.addEventListener("hashchange", initRouter);
 window.addEventListener('DOMContentLoaded', initRouter)

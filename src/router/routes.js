@@ -1,23 +1,45 @@
-import { primeraControlador } from '../primeraControlador';
-import { segundaControlador } from '../segundaControlador';
-
-import { primera } from '../primera'
-import { segunda } from '../segunda'
+import { homeControlador, home } from '../modules/home/index.js';
+import { 
+  usersControlador, 
+  users, 
+  editUser, 
+  editUserControlador, 
+  deleteUser, 
+  deleteUserControlador, 
+  listUser, 
+  listUserControlador
+} from '../modules/users/index.js';
 
 
 export const routes = [
   {
     path: "#",
-
+    view: home,
+    init: homeControlador
   },
   {
-    path: "primera",
-    view: primera,
-    init: primeraControlador
+    path: "home",
+    view: home,
+    init: homeControlador
   },
   {
-    path: "segunda",
-    view: segunda,
-    init: segundaControlador
+    path: "users",
+    view: users,
+    init: usersControlador
+  },
+  {
+    path: "listUser",
+    view: listUser,
+    init: listUserControlador
+  },
+  {
+    path: "editUser",
+    view: editUser,
+    init: editUserControlador
+  },
+  {
+    path: "deleteUser",
+    view: deleteUser,
+    init: deleteUserControlador
   }
 ];
