@@ -18,27 +18,27 @@ export const routes = [
     init: homeControlador
   },
   {
-    path: "home",
+    path: "#/home",
     view: home,
     init: homeControlador
   },
   {
-    path: "users",
+    path: "#/users",
     view: users,
     init: usersControlador
   },
   {
-    path: "listUser",
+    path: "#/users-list",
     view: listUser,
     init: listUserControlador
   },
   {
-    path: "editUser",
+    path: "#/users/edit/:id",
     view: editUser,
     init: editUserControlador
   },
   {
-    path: "deleteUser",
+    path: "#/users/delete/:id",
     view: deleteUser,
     init: deleteUserControlador
   }

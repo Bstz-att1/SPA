@@ -1,9 +1,9 @@
-export const formulario = (nombre) => {
+export const formulario = () => {
   return `
     <form action="">
       <!-- Campo de texto para el nombre -->
       <label for="nombre">Nombre:</label>
-      <input type="text" id="nombre" name="nombre" value="${nombre}">
+      <input type="text" id="nombre" name="nombre">
       
       <!-- Campo de correo electrónico -->
       <label for="email">Correo electrónico:</label>

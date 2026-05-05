@@ -1,7 +1,6 @@
 import { routes } from "./routes.js";
 
 const currentRoute = (path) => {
-  path = path.slice(1);
   let match;
   for (const route of routes) {
     if (route.path === path) {

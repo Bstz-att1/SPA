@@ -53,9 +53,10 @@ export const usersControlador = () => {
       alert('¡Usuario creado con éxito!');
       form.reset();
       // Redirigimos automáticamente a la lista para ver el cambio
-      window.location.hash = '#listUser';
+      window.location.hash = '#/users-list';
     } catch (error) {
       alert('Error al guardar el usuario.');
     }
   });
 };
+

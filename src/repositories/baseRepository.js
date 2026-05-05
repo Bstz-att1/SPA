@@ -1,5 +1,4 @@
 // Definimos la URL base aquí para no repetirla. 
-// Luego la podrás cambiar por la ruta de tu servidor local (ej. http://localhost:3000/api)
 const baseUrl = 'http://localhost:3000';
 
 export const enviarDatos = async (endpoint, data) => {

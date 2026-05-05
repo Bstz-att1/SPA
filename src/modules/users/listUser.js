@@ -2,7 +2,7 @@ export const listUser = () => {
   return `
     <div>
       <h1>Lista de Usuarios Registrados</h1>
-      <button onclick="window.location.hash = '#users'">+ Añadir Nuevo Usuario</button>
+      <button onclick="window.location.hash = '#/users-list'">+ Añadir Nuevo Usuario</button>
       <br><br>
       <table border="1" width="100%">
         <thead>
