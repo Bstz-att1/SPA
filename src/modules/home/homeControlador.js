@@ -10,6 +10,36 @@ export const homeControlador = () => {
   formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault(); 
 
+    const nameInput = formulario.querySelector('#nombre');
+    const emailInput = formulario.querySelector('#email');
+
+    // Validate empty after trim
+    if (!nameInput.value.trim() || !emailInput.value.trim()) {
+      alert('Por favor, complete todos los campos.');
+      nameInput.style.borderColor = emailInput.style.borderColor = 'red';
+      return;
+    }
+
+    // No caracteres numéricos ni símbolos especiales para nombre
+    if (/[0-9@#$%^&*+=~`{}|;:\",<>?]/.test(nameInput.value.trim())) {
+      alert('El nombre solo puede contener letras, espacios, guiones y apóstrofes.');
+      nameInput.style.borderColor = 'red';
+      nameInput.focus();
+      return;
+    }
+
+    // Validar formato del correo electrónico 
+    const emailRegex = /.+@.+\..+/;
+    if (!emailInput.value.trim().match(emailRegex)) {
+      alert('Formato de correo electrónico inválido.');
+      emailInput.style.borderColor = 'red';
+      emailInput.focus();
+      return;
+    }
+
+    // Reset borders
+    nameInput.style.borderColor = emailInput.style.borderColor = '';
+
     // Extraemos la información
     const formData = new FormData(formulario);
     const data = Object.fromEntries(formData.entries());
