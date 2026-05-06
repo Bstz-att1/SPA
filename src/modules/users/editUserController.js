@@ -32,6 +32,13 @@ export const editUserControlador = async () => {
       email: inputEmail.value
     };
 
+    const confirmarEdicion = confirm(`¿Deseas editar el usuario con id: ${id}?`);
+    if (!confirmarEdicion) {
+      return;
+    }
+
+    console.log(`Se va a editar el usuario con id: ${id}`);
+
     try {
       await actualizarDatos('/users', id, datosActualizados);
       alert("Usuario actualizado con éxito");

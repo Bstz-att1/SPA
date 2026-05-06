@@ -37,6 +37,11 @@ export const routes = [
     view: editUser,
     init: editUserControlador
   },
+    {
+    path: "#deleteUser",
+    view: deleteUser,
+    init: deleteUserControlador
+  },
   {
     path: "#/users/delete/:id",
     view: deleteUser,

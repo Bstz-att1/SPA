@@ -17,10 +17,18 @@ export const deleteUserControlador = async () => {
   }
 
   btnConfirmar.addEventListener('click', async () => {
+    const confirmarEliminacion = confirm('¿Deseas borrar este usuario?');
+
+    if (!confirmarEliminacion) {
+      console.log(`No se ha borrado el usuario con id: ${id}`);
+      return;
+    }
+
     try {
       await eliminarDatos('/users', id);
+      console.log(`Se ha borrado el usuario con id: ${id}`);
       alert("Usuario eliminado");
-      window.location.hash = '#users';
+      window.location.hash = '#/users-list';
     } catch (error) {
       alert("No se pudo eliminar");
     }
